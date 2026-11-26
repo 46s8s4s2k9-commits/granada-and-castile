@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2421">
+  <meta name="description" content="Follow Yusuf’s household from the frontier of Jaén to Granada in a historical board game set between 1472 and 1527.">
+  <title>Granada and Castile</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./game.css">
+  <script defer src="./phaser.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body><main id="app">
+<header class="qnav"><div class="chapter-nav"><button id="chapters" aria-haspopup="dialog">Chapters</button><span>Granada <i>&amp;</i> Castile</span></div></header>
+<header class="qhead"><div><p id="edition">Virtual board</p><h1 id="heading" tabindex="-1"></h1></div><div class="qdate" id="date"></div></header>
+<div class="qstage"><section id="view"><div id="arrival-caption" role="status" hidden><span>Arrived at</span><strong></strong></div><div id="town-view"><div class="scene-frame"><div id="world"></div><span id="pin"></span></div><div class="world-meta"><strong id="where"></strong><span id="hint"></span></div></div><div id="virtual-board" aria-label="Virtual game board"></div><button type="button" id="map-toggle" hidden>View map</button></section><section class="qpaper" id="paper"></section></div>
+<dialog id="choice-window" data-panel="timeline" aria-labelledby="choice-title">
+  <header class="choice-window-header"><div><p class="kicker" id="chapter-context"></p><h2 id="choice-title" tabindex="-1">Between chapters</h2></div></header>
+  <div id="choice-body"></div>
+  <footer id="timeline-controls"><button type="button" class="secondary" id="timeline-chapters" aria-haspopup="dialog">Chapters</button><button type="button" class="primary" id="timeline-step">Continue</button></footer>
+</dialog>
+<dialog id="chapters-page" aria-labelledby="chapters-title">
+  <header class="chapters-header"><div><p class="eyebrow" id="chapter-count"></p><h2 id="chapters-title" tabindex="-1">Chapters</h2></div><button id="close-chapters" aria-label="Close chapters">Close</button></header>
+  <div class="chapters-body">
+    <div><ol id="chapter-list" aria-label="Main chapters"></ol><button id="return-record" class="chapter-link" hidden>Return to household record</button></div>
+    <section class="side-card" aria-labelledby="side-title"><p class="eyebrow">Side chapter · 1527</p><h3 id="side-title">The Alpujarra</h3><p>One hour of water</p>
+      <p id="side-instruction" role="status"></p><div id="chapter-map-slot"></div>
+    </section>
+  </div>
+</dialog>
+<noscript>Enable JavaScript to move the pawn and play the journey.</noscript>
+</main></body></html>
