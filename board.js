@@ -66,7 +66,7 @@ export function createBoard(container, travel) {
     const button = event.target.closest('[data-dock]');
     if (button && !button.disabled) travel(button.dataset.dock);
   });
-  return function show({ place, chapter, road, target, shortcut, instruction, who }) {
+  return function show({ place, chapter, road, target, instruction, who }) {
     setLights(chapter);
     const [name,x,y] = stops[place];
     pawn.style.transform = `translate(${x}px,${y}px)`;
@@ -75,12 +75,11 @@ export function createBoard(container, travel) {
     container.querySelector('.active-road').setAttribute('d', road && road !== place ? roadPath(place, road) : '');
     for (const button of buttons) {
       const id = button.dataset.dock;
-      button.disabled = id !== target && id !== shortcut;
-      const action = id === shortcut ? 'Bypass customs and go directly to ' : road ? 'Move ' + who + ' to ' : 'Enter ';
+      button.disabled = id !== target;
+      const action = road ? 'Move ' + who + ' to ' : 'Enter ';
       button.setAttribute('aria-label', action + placeName(id));
       const marker = container.querySelector(`[data-stop="${id}"]`);
       marker.classList.toggle('next-dock', id === target);
-      marker.classList.toggle('shortcut-dock', id === shortcut);
       marker.classList.toggle('sea-port', id === 'abroad' && id !== place && id !== road);
     }
   };

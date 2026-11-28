@@ -8,6 +8,8 @@ Guide Yusuf’s household from Jaén across the frontier in 1472, through the wa
 
 Select **Jaén** on the virtual board to enter town. Walk with the arrow keys or WASD and press **E** by the marked contact. You can also select the contact’s name or marker to walk there. When the journey returns to the board, select a highlighted destination to move the pawn.
 
+Both opening choices go from Jaén to Frontier customs and then to Granada. Cloth for sale incurs one credit in duty at the frontier.
+
 City lights follow the chapter automatically. Blue marks Castile, red marks Nasrid Granada, and amber marks a change of control. Expand **City lights & map credits** for the same information in text.
 
 Open **Chapters** to replay completed chapters. After the fifth chapter, select **Mecina Bombarón** in the chapter menu to play the water turn. The household record collects your choices, historical comparisons, and sources. Progress is stored in the current browser.

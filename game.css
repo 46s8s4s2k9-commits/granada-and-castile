@@ -778,14 +778,6 @@ summary:focus-visible {
 #arrival-caption {
   pointer-events: none;
 }
-.shortcut-dock .destination-ring {
-  opacity: 1;
-  stroke: #894717;
-  stroke-dasharray: 2 4;
-}
-.shortcut-dock .dock-socket {
-  fill: #e8ac64;
-}
 #choice-body .full-chronology {
   margin: 0;
   color: #58472d;

@@ -23,15 +23,9 @@ export function highlight(text) {
 export function travelText(step, run) {
   if (step.scene === 0) {
     const cloth = run.choices[0] === 1;
-    if (run.skippedCustoms && step.place === 'granada') return cloth
-      ? 'On the road to Granada, guards open your pack and seize the undeclared cloth. You lose the sale. They escort you back to Frontier customs.'
-      : 'Guards stop you on the road to Granada and send you back to Frontier customs. Explain who the food is for before continuing to Amina.';
-    if (run.skippedCustoms && step.place === 'frontier') return cloth
-      ? 'The clerk records the seized cloth and lets you continue. Go to Amina’s door to explain what happened.'
-      : 'The clerk inspects your pack. Satisfied that the food is for Amina and Maryam, he lets you take it to Granada.';
     if (step.place === 'jaen') return cloth
       ? 'The cloth is still in your pack. Take it to the frontier on your way to the Granada buyer, who may buy Amina’s work too.'
-      : 'The Jaén buyer pays two credits and keeps the cloth. You spend one credit on food for Amina and Maryam. Take it to them in Granada.';
+      : 'The Jaén buyer pays two credits and keeps the cloth. You spend one credit on food for Amina and Maryam. Stop at Frontier customs, then bring the food to them in Granada.';
     return cloth ? 'Pay one credit in customs duty, then deliver the cloth to the buyer in Granada. Amina wants to meet them.'
       : 'The clerk waves you through with the family’s food. Amina is waiting for you in Granada.';
   }

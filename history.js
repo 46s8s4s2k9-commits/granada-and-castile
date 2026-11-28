@@ -40,7 +40,7 @@ export const chapters = [
         "Castile receives those payments. The 1472 truce itself requires no tribute."
       ]
     ],
-    "sources": "Joseph F. O’Callaghan, The Last Crusade in the West, pp. 5–6, 116–119, 220–221. On seizure of merchandise carried outside the authorized crossing, see Diego Marín Ruiz de Assín, “Algunas notas sobre el diezmo y medio diezmo de lo morisco,” section “Aduanas y puertos,” notes 49–54 (Jaén ordinances). The encounter, household inspection and prices are game reconstructions."
+    "sources": "Joseph F. O’Callaghan, The Last Crusade in the West, pp. 5–6, 116–119, 220–221. The encounter, household inspection and prices are game reconstructions."
   },
   {
     "date": "1486–1489",

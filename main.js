@@ -39,15 +39,14 @@ const showBoard = createBoard(map, destination => {
     byId('heading').focus({ preventScroll: true });
     return;
   }
-  if (current.kind !== 'move' || destination !== current.to && destination !== current.shortcut) return;
+  if (current.kind !== 'move' || destination !== current.to) return;
   travelingTo = destination;
   renderBoard();
   setTimeout(() => {
     travelingTo = undefined;
-    if (destination === current.shortcut) run().skippedCustoms = true;
     advance();
     const caption = byId('arrival-caption');
-    caption.querySelector('span').textContent = destination === current.shortcut ? 'Stopped on the road to' : 'Arrived at';
+    caption.querySelector('span').textContent = 'Arrived at';
     caption.querySelector('strong').textContent = placeName(destination);
     caption.hidden = false;
     clearTimeout(arrivalTimer);
@@ -78,12 +77,11 @@ function renderBoard() {
   const target = travelingTo ? undefined : road ?? (mapOpen && current.kind === 'decision' ? current.place : undefined);
   let instruction = 'Yusuf’s route through the region.';
   if (travelingTo) instruction = 'Traveling to ' + placeName(travelingTo) + '…';
-  else if (current.shortcut) instruction = 'Click Frontier customs to check in, or Granada to take the direct road.';
   else if (road) instruction = 'Click ' + placeName(road) + ' to move Yusuf.';
   else if (target) instruction = 'Click ' + placeName(target) + ' to enter town.';
   else if (current.kind === 'transition') instruction = 'Follow the dates to see which cities change hands.';
   showBoard({ place: travelingTo ?? current.place, chapter: chapters[current.scene].chapter, who: traveler(),
-    road: travelingTo ? undefined : road, target, shortcut: travelingTo ? undefined : current.shortcut, instruction });
+    road: travelingTo ? undefined : road, target, instruction });
   world.blocked(visible || current.kind !== 'decision' || talking);
 }
 
@@ -172,7 +170,6 @@ function record() {
     <h3 id="comparison-title">Comparison table</h3><div class="ledger-list" aria-labelledby="comparison-title">${chapters.map((chapter, i) => {
       let choice = chapter.options[state.main.choices[i]];
       if (i === mainCount) choice = chapter.options[state.water] ?? 'Alpujarra irrigation record';
-      if (i === 0 && state.main.skippedCustoms) choice = state.main.choices[0] === 1 ? 'Cloth seized at the frontier' : 'Food delivered after inspection';
       return `<details ${i === 0 ? 'open' : ''}><summary>${chapter.date} · ${escapeHtml(choice)}</summary>${comparison(chapter)}</details>`;
     }).join('')}</div>${actionButton('Play again', 'restart')}`;
 }
@@ -182,10 +179,9 @@ function render() {
   const chapter = chapters[scene], site = sites[place], location = placeName(place);
   const abroad = place === 'abroad', cousin = side() && run().choices[3] === 1;
   const contact = abroad ? 'Family letter' : contacts[scene];
-  const stopped = current.to === 'frontier' && place === 'granada' && run().skippedCustoms;
   byId('app').dataset.page = kind;
   byId('heading').textContent = kind === 'finish' ? 'Your household record' : kind === 'transition' ? 'Between chapters'
-    : stopped ? 'Stopped by frontier guards' : kind === 'move' ? 'On the road to ' + placeName(current.to) : chapter.title;
+    : kind === 'move' ? 'On the road to ' + placeName(current.to) : chapter.title;
   byId('date').textContent = kind === 'finish' ? (state.water === undefined ? '1472–1502' : '1472–1527') : chapter.date;
   byId('where').textContent = (cousin ? 'Yusuf’s cousin' : 'Yusuf’s household') + ' · ' + location;
   byId('pin').textContent = location;
@@ -218,9 +214,7 @@ function render() {
       break;
     }
     case 'move':
-      paper.innerHTML = panel('Virtual map · Travel', stopped ? (run().choices[0] === 1 ? 'The cloth is confiscated' : 'Return for inspection')
-        : location + ' → ' + placeName(current.to), `<p>${highlight(travelText(current, run()))}</p>` +
-        (current.shortcut ? '<p class="dispatch-copy">The <strong>Frontier</strong> is the customs stop. Go straight to <strong>Granada</strong> and guards may stop you.</p>' : ''));
+      paper.innerHTML = panel('Virtual map · Travel', location + ' → ' + placeName(current.to), `<p>${highlight(travelText(current, run()))}</p>`);
       break;
     case 'transition':
       paper.innerHTML = panel((side() ? 'The Alpujarra' : 'Yusuf’s household') + ' · ' + location, chapter.title);
@@ -230,10 +224,10 @@ function render() {
       const next = itinerary(run(), side())[run().cursor + 1];
       const action = state.visit && (next.kind === 'finish' || next.scene !== scene) ? (side() ? 'Return to household record' : 'Finish replay')
         : next.kind === 'move' ? 'Take the road to ' + placeName(next.to) : next.kind === 'finish' ? 'Finish the journey' : 'Continue to ' + chapters[next.scene].date;
-      const selected = run().choices[scene], seized = scene === 0 && run().skippedCustoms && selected === 1;
-      const title = seized ? 'A lost sale' : scene === 0 ? (selected === 0 ? 'Food for Maryam' : 'A buyer for Amina') : chapter.options[selected];
-      const outcome = seized ? 'You reach Amina empty-handed. With the cloth seized, you earn nothing from the Granada buyer.' : chapter.outcomes[selected];
-      const takeaway = seized ? 'Merchants risked losing goods carried outside authorized crossings.' : chapter.takeaway;
+      const selected = run().choices[scene];
+      const title = scene === 0 ? (selected === 0 ? 'Food for Maryam' : 'A buyer for Amina') : chapter.options[selected];
+      const outcome = chapter.outcomes[selected];
+      const takeaway = chapter.takeaway;
       paper.innerHTML = panel((scene === 0 ? 'At Amina’s door' : documents[scene]) + ' · ' + location, title,
         `<p class="outcome">${highlight(outcome)}</p><p class="dispatch-copy">${highlight(takeaway)}</p>` + actionButton(action, 'next'));
       break;
