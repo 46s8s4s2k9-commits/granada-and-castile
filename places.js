@@ -14,7 +14,7 @@ export const sites = {
       "y": 427
     },
     "title": "Jaén",
-    "subtitle": "Market below the fortress",
+    "subtitle": "Jaén market",
     "accent": 11292990,
     "street": true,
     "architecture": "jaen",

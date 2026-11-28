@@ -670,7 +670,7 @@ function terrain(ctx, site, random) {
         }
       }
     }
-  } else {
+  } else if (site.architecture !== "jaen") {
     ctx.fillStyle = "#93856d";
     ctx.fillRect(0, 34, 480, 12);
     for (let x = 0; x < 480; x += 14) {
@@ -740,13 +740,15 @@ function drawStreet(ctx, site, random) {
     [648, 194],
     [480, 206]
   ]);
-  ctx.fillStyle = "#93856d";
-  ctx.fillRect(480, 34, 400, 11);
-  for (let x = 483; x < 879; x += 14) {
-    ctx.fillStyle = "#a6977d";
-    ctx.fillRect(x, 34, 10, 3);
-    ctx.fillStyle = "#b4a184";
-    ctx.fillRect(x + 2, 42, 10, 2);
+  if (site.architecture !== "jaen") {
+    ctx.fillStyle = "#93856d";
+    ctx.fillRect(480, 34, 400, 11);
+    for (let x = 483; x < 879; x += 14) {
+      ctx.fillStyle = "#a6977d";
+      ctx.fillRect(x, 34, 10, 3);
+      ctx.fillStyle = "#b4a184";
+      ctx.fillRect(x + 2, 42, 10, 2);
+    }
   }
   for (let i = 0; i < 400; i++) {
     const x = 480 + Math.floor(random() * 400), y = 52 + Math.floor(random() * 145);
@@ -1200,10 +1202,6 @@ var World = class extends Phaser.Scene {
     });
     const gate = site.street ? baked(buildings.length) : void 0;
     if (gate) entries.push(gate);
-    if (site.architecture === "jaen") {
-      const fortress = baked("fortress");
-      if (fortress) entries.push(fortress);
-    }
     sceneryFor(site).forEach((item, i) => entries.push(draw(`scenery:${i}`, sceneryOverlay(item, site.architecture))));
     this.sceneTextures.set(site, entries);
     return entries;
