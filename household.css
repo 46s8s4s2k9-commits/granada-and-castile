@@ -1,0 +1,52 @@
+.household-status {
+  container-type: inline-size;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex: none;
+  border-block: 1px solid #8c7951;
+  background: #23382f;
+  color: #faf0dc;
+  box-shadow: 0 2px 5px #14201933;
+  text-align: left;
+}
+.household-status dl {
+  display: grid;
+  grid-template-columns: 1.35fr .9fr 1fr 1fr 1.1fr 1.7fr;
+  margin: 0;
+  padding: 8px 0;
+}
+.household-status dl > div {
+  min-width: 0;
+  padding: 1px clamp(9px, 1.25vw, 20px);
+  border-inline-start: 1px solid #bfa97b4d;
+}
+.household-status .status-traveler { border-inline-start: 3px solid #d9b67b; }
+.household-status dt {
+  margin: 0 0 3px;
+  color: #e3cc9e;
+  font: 650 11px/1.15 var(--sans, sans-serif);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.household-status dd {
+  margin: 0;
+  color: #faf0dc;
+  font: 550 15px/1.24 var(--sans, sans-serif);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.household-status .status-traveler dd { font-weight: 720; }
+#app:has(dialog[open]) > .household-status,
+#app:has(#chapters-page[open]) #choice-window .household-status { visibility: hidden; }
+@container (max-width: 700px) {
+  .household-status dl {
+    grid-template-columns: 1.28fr .92fr 1.35fr;
+    row-gap: 5px;
+    padding-block: 5px;
+  }
+  .household-status dl > div { padding-inline: 8px; }
+  .household-status .status-mood { border-inline-start: 3px solid transparent; }
+  .household-status dt { margin-bottom: 2px; font-size: 10px; }
+  .household-status dd { font-size: 13px; }
+}

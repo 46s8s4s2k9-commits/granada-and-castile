@@ -1,0 +1,90 @@
+/* Inked routes on the same relief map as the board's city lights. */
+.road-key { padding-block: 0 12px; border-bottom: 1px solid #b69b69; }
+.road-key h3, .surrender-sheet h3 { font: 650 25px/1.05 var(--serif); margin: 0 0 9px; }
+.road-key h3 span { font: 600 13px var(--sans); color: #655438; margin-left: 5px; }
+.road-key [role="group"], .clause-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.road-key button, .clause-options button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; cursor: pointer;
+  padding: 6px 12px; border: 1px solid #988362; border-radius: 3px; background: transparent;
+  color: #423521; font: 650 14px/1.25 var(--sans);
+}
+.road-key button[aria-pressed="true"], .clause-options button[aria-pressed="true"] {
+  background: #fdf5df; border-color: #534e38; box-shadow: inset 0 -2px #675338;
+}
+.road-key button i { width: 25px; border-top: 4px solid #095b4f; }
+.road-key [data-road="return"] i { border-top: 4px dashed #893e19; }
+.road-key p { margin: 9px 0 1px; font: 500 16px/1.35 var(--sans); }
+.road-key small, .surrender-sheet small { font: 500 12px/1.35 var(--sans); color: #614f34; }
+.supply-road { fill: none; cursor: pointer; stroke-linecap: round; stroke-linejoin: round; }
+.supply-road .road-hit { stroke: transparent; stroke-width: 19px; }
+.supply-road .road-edge { stroke: #fff0cd; stroke-width: 7px; }
+.supply-road .road-ink { stroke: #095b4f; stroke-width: 3.5px; }
+.supply-road[data-road="return"] .road-ink { stroke: #893e19; stroke-dasharray: 5 5; }
+#choice-body[data-road="inbound"] .supply-road[data-road="inbound"] .road-ink,
+#choice-body[data-road="return"] .supply-road[data-road="return"] .road-ink { stroke-width: 5px; }
+#choice-body[data-road] .capture-panel { grid-template-columns: minmax(0, .72fr) minmax(0, 1.5fr); }
+
+/* One open folio, followed by the family's original two choices. */
+.surrender-sheet {
+  display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px 14px; align-items: center;
+  margin-block: 16px; padding: 13px; background: #f6e9cc; border-block: 1px solid #ae966c;
+}
+.manuscript { display: block; }
+.manuscript img { display: block; width: 100%; border: 1px solid #ad946c; }
+.surrender-sheet h3 { font-size: 23px; }
+#paper .document-date { font: 550 12px/1.2 var(--sans); color: #655236; margin: 0 0 9px; }
+.surrender-sheet .clause-copy, .surrender-sheet small { grid-column: 1 / -1; margin: 0; }
+#paper .clause-copy { border-inline-start: 3px solid #967648; padding-left: 10px; font: 500 17px/1.38 var(--serif); }
+.clause-copy b { margin-right: .3em; }
+.household-status dl > [hidden] { display: none; }
+
+/* The square and its conversation form one stage, with replies beneath the speaker. */
+#app.in-square .qstage {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 0;
+  max-width: 960px; margin-inline: auto;
+}
+.in-square #view { width: min(100%, max(320px, calc(162dvh - 565px))); margin-inline: auto; }
+.in-square #town-view .world-meta, .in-square #map-toggle { display: none; }
+#app.in-square #paper {
+  width: 100%; margin: 0; padding: clamp(14px, 2vw, 23px) clamp(16px, 3vw, 36px);
+  background: #263e32; color: #fff1d7; border: 1px solid #94815c; border-top: 3px solid #cfaf76;
+}
+#app.in-square #dock-note:empty { display: none; }
+#app.in-square .speaker {
+  font: 700 12px/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase;
+  color: #e6c68a; margin: 0 0 5px;
+}
+#app.in-square .speech { color: #fff2d8; font: 550 clamp(22px, 2.2vw, 32px)/1.14 var(--serif); margin: 0 0 13px; }
+#app.in-square .last-line { color: #e0dfcc; font: 450 15px/1.35 var(--sans); margin: 0 0 10px; }
+.last-line b { margin-right: .45em; color: #f0d49e; }
+.in-square .replies, .in-square .qchoices { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; align-items: center; }
+.in-square .replies button {
+  width: auto; min-height: 42px; padding: 8px 14px; border-radius: 3px; cursor: pointer;
+  border: 1px solid #aa9261; background: #f1dfb5; color: #233d31; font: 650 15px/1.22 var(--sans);
+}
+.in-square .replies .ask-report { color: #f2ddb0; background: transparent; }
+.in-square .replies button:hover { background: #fff1d0; color: #22392d; }
+.report-source, .square-evidence > summary { color: #dfcfad; font: 500 12px/1.3 var(--sans); margin-top: 9px; }
+.report-source { display: block; }
+.square-evidence .scene-comparison { padding: 12px; background: #f4e5c5; color: #302d22; }
+@media (max-width: 560px) {
+  #choice-body[data-road] .capture-panel { grid-template-columns: 1fr; }
+  .in-square .replies { gap: 6px; }
+  #app.in-square .last-line { font-size: 14px; }
+  .surrender-sheet { grid-template-columns: 64px minmax(0,1fr); }
+}
+
+#choice-body .road-key[hidden] { display: none; }
+
+/* The hidden suffix keeps line breaks and reply controls in place as text appears. */
+.dialogue-unwritten { visibility: hidden; }
+.dialogue-reader-text {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.dialogue-pending { position: relative; min-height: 44px; }
+.dialogue-pending > :not(.reveal-dialogue) { visibility: hidden; }
+#paper .reveal-dialogue {
+  position: absolute; top: 0; left: 0; width: auto;
+  min-height: 42px; padding: 8px 14px; cursor: pointer;
+}

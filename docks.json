@@ -1,0 +1,26 @@
+{
+  "stops": [
+    { "id": "jaen", "label": "Jaén", "x": 49, "y": 15 },
+    { "id": "frontier", "label": "Frontier", "x": 55, "y": 32 },
+    { "id": "granada", "label": "Granada", "x": 64, "y": 50 },
+    { "id": "inland", "label": "Inland checkpoint", "x": 56, "y": 69 },
+    { "id": "malaga", "label": "Málaga", "x": 27, "y": 84 },
+    { "id": "mecina", "label": "Mecina Bombarón", "x": 81, "y": 84 }
+  ],
+  "edges": [
+    ["jaen", "frontier"],
+    ["frontier", "granada"],
+    ["granada", "inland"],
+    ["inland", "malaga"],
+    ["inland", "mecina"]
+  ],
+  "strategyEdges": [["granada", "mecina"]],
+  "slots": [
+    { "id": "jaen-yusuf", "stop": "jaen", "group": "yusuf", "pin": 17 },
+    { "id": "frontier-yusuf", "stop": "frontier", "group": "yusuf", "pin": 16 },
+    { "id": "granada-yusuf", "stop": "granada", "group": "yusuf", "pin": 15 },
+    { "id": "inland-yusuf", "stop": "inland", "group": "yusuf", "pin": 6 },
+    { "id": "malaga-yusuf", "stop": "malaga", "group": "yusuf", "pin": 7 },
+    { "id": "mecina-yusuf", "stop": "mecina", "group": "yusuf", "pin": 5 }
+  ]
+}
