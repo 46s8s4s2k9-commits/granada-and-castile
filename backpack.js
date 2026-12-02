@@ -1,4 +1,4 @@
-import { cue } from './route-audio.js';
+import { cue } from './route-audio.js?v=64fd94143c';
 import { jaenSale, buyFood, packFood, customsDuty, granadaSale, shareFood, resourceText } from './resources.js?v=210ca01983';
 
 // A fixed pocket for each kind of item keeps the pack legible across chapters.

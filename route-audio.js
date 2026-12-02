@@ -10,7 +10,7 @@ try { muted = localStorage.getItem(setting) === 'off'; } catch {}
 
 async function buffer(name) {
   if (!buffers.has(name)) {
-    buffers.set(name, fetch(new URL(name + '.wav', directory))
+    buffers.set(name, fetch(new URL(name + '.wav?v=8a85bba55f', directory))
       .then(response => {
         if (!response.ok) throw new Error('Missing sound ' + name);
         return response.arrayBuffer();
@@ -52,7 +52,8 @@ export async function cue(name, lane = 'effect', level = .63) {
     voice.gain = gain;
     source.buffer = clip;
     source.loop = lane === 'room';
-    gain.gain.value = level;
+    gain.gain.value = source.loop ? 0 : level;
+    if (source.loop) gain.gain.linearRampToValueAtTime(level, context.currentTime + .35);
     source.connect(gain).connect(context.destination);
     source.onended = () => {
       source.disconnect(); gain.disconnect();

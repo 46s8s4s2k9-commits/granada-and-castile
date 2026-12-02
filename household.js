@@ -1,4 +1,4 @@
-import { bagButton } from './backpack.js?v=5ef65b61de';
+import { bagButton } from './backpack.js?v=98809fd704';
 import { jaenSale, buyFood, packFood, customsDuty, granadaSale, shareFood, resourceText } from './resources.js?v=210ca01983';
 
 export const familyMemories = [
