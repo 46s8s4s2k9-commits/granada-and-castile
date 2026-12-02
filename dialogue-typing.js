@@ -18,6 +18,12 @@ function prepareLine(line) {
     node.after(remaining);
     remaining.textContent = node.data;
     node.data = '';
+    if (node.parentElement.matches('.key-phrase')) {
+      const ink = document.createElement('span');
+      ink.className = 'dialogue-ink';
+      node.before(ink);
+      ink.append(node);
+    }
     return { written: node, remaining: remaining.firstChild };
   });
   return { parts, restore() { line.replaceChildren(...original.childNodes); } };

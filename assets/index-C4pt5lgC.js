@@ -1,4 +1,4 @@
-import { createDialogueTyping } from '../dialogue-typing.js?v=0e5f0cca66';
+import { createDialogueTyping } from '../dialogue-typing.js?v=3b60ca0a1f';
 import { cue, setRoom, resetSound, setupSound } from '../route-audio.js';
 import { cities as captureCities, chapterStages as captureChapterStages, captureProgress, drawCapture, bazaLegend, inspectRoad, createCapturePlayback } from '../capture-timeline.js?v=b8eb594c3c';
 import { agreement, validClause, promiseComparison } from '../surrender-terms.js?v=23ee7e9d35';
