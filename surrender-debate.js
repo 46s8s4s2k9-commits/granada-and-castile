@@ -2,7 +2,7 @@
 const reports = [
   {
     city: 'Málaga',
-    yusuf: 'At Málaga, al-Zaghal sent help. Boabdil stopped the men before they reached the city.',
+    yusuf: 'At Málaga, al-Zagal sent help. Boabdil stopped the men before they reached the city.',
     neighbor: 'They had men willing to help them. Who could get grain past the siege to us?',
     challenge: 'Money kept Castile at Baza. What does it tell us that Granada’s own rulers stopped help reaching Málaga?',
     source: 'O’Callaghan, pp. 160–161',
@@ -14,7 +14,7 @@ const reports = [
   {
     city: 'Baza',
     yusuf: 'Rain washed out the roads at Baza. The Crown borrowed money and paid workers to reopen them.',
-    neighbor: 'I counted on winter to send them home. If they can keep their pack trains moving, why would they leave?',
+    neighbor: 'I counted on winter to send them home. If they can keep bringing in supplies, why would they leave?',
     challenge: 'Even if our rulers worked together, could we outlast a camp that can still get food?',
     source: 'O’Callaghan, pp. 177–179',
     outcomes: [

@@ -107,7 +107,7 @@ export function showResourceBalance(resource, amount) {
   }
 }
 
-export function createHouseholdPanel(backpack) {
+export function createHouseholdPanel(backpack, agreementReader) {
   const template = document.createElement('template');
   template.innerHTML = `<section class="household-status" aria-label="Traveler and possessions"><dl>${
     fields.map(([key, label]) => `<div class="status-${key}"><dt>${label}</dt><dd></dd></div>`).join('')
@@ -119,13 +119,17 @@ export function createHouseholdPanel(backpack) {
     const host = document.querySelector(selector);
     if (host.tagName === 'DIALOG') host.prepend(panel);
     else host.after(panel);
-    panel.querySelector('.open-backpack').onclick = backpack.inspect;
+    const bag = panel.querySelector('.open-backpack');
+    bag.onclick = backpack.inspect;
+    agreementReader.attach(bag);
     return panel.querySelectorAll('dd');
   });
   return function update(step, choices, chapter, year, recordedWater, handoff) {
     const status = householdStatus(step, choices, chapter, year, recordedWater, handoff);
     backpack.update(status);
     const currentChapter = step.kind === 'finish' && recordedWater !== undefined ? 'water' : chapter;
+    agreementReader.update(['settle', 'decree', 'water'].includes(currentChapter),
+      step.kind === 'finish' && recordedWater !== undefined ? 1527 : year);
     const trading = step.scene === 0 && (step.kind !== 'evidence' || (handoff === 'delivery' && choices[0] === 1));
     const values = [
       `${status.traveler} · Age ${status.age}`,

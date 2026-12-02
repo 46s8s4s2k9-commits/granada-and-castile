@@ -145,7 +145,7 @@ export function createCapturePlayback(dialog, chaptersDialog, paint) {
 
   function schedule() {
     clearTimeout(timer);
-    if (!bounds || !dialog.open || document.getElementById('backpack-page')?.open) return;
+    if (!bounds || !dialog.open || document.querySelector('#backpack-page[open], #agreement-reader[open]')) return;
     const done = bounds.first + offset >= bounds.last;
     controls.hidden = bounds.first === bounds.last;
     toggle.disabled = done;
