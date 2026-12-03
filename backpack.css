@@ -7,6 +7,7 @@
 .household-status .status-backpack { display: grid; align-content: center; }
 .open-backpack {
   display: inline-flex; align-items: center; gap: 7px; min-height: 42px;
+  flex: none; white-space: nowrap;
   padding: 3px 10px 3px 5px; color: #fff2d2; background: #38493b;
   border: 1px solid #a5956a; border-radius: 3px; cursor: pointer;
   font: 650 15px/1 var(--sans, sans-serif);
