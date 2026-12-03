@@ -14,13 +14,5 @@
     ["inland", "malaga"],
     ["inland", "mecina"]
   ],
-  "strategyEdges": [["granada", "mecina"]],
-  "slots": [
-    { "id": "jaen-yusuf", "stop": "jaen", "group": "yusuf", "pin": 17 },
-    { "id": "frontier-yusuf", "stop": "frontier", "group": "yusuf", "pin": 16 },
-    { "id": "granada-yusuf", "stop": "granada", "group": "yusuf", "pin": 15 },
-    { "id": "inland-yusuf", "stop": "inland", "group": "yusuf", "pin": 6 },
-    { "id": "malaga-yusuf", "stop": "malaga", "group": "yusuf", "pin": 7 },
-    { "id": "mecina-yusuf", "stop": "mecina", "group": "yusuf", "pin": 5 }
-  ]
+  "strategyEdges": [["granada", "mecina"]]
 }

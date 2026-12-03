@@ -167,3 +167,22 @@
 #agreement-reader blockquote { margin: 12px 0 6px; padding-left: 10px; border-left: 2px solid #a58550; font: 500 17px/1.35 var(--serif, Georgia); }
 #agreement-reader td p { margin: 3px 0 6px; }
 #agreement-reader small, #agreement-reader footer { color: #62543c; font: 500 13px/1.4 var(--sans, sans-serif); }
+
+/* Fact selection uses the same chapter dates and comparison text as the journey. */
+#chapters-page .chapters-body:not(.with-side-map) { grid-template-columns: minmax(0,1fr); }
+#chapters-page .side-card[hidden], #choice-window #enter-topic[hidden] { display:none; }
+#chapter-list li { border-bottom: 1px solid #bcae8c; }
+#chapter-list summary { padding: 12px 8px; cursor:pointer; }
+#chapter-list summary small { display:inline; margin-left:4px; }
+#chapter-list summary strong { margin:3px 0 0 18px; }
+#chapter-list .topic-links { margin: 0 8px 12px 22px; border-left: 2px solid #87957a; }
+#chapter-list .topic-links button { padding: 8px 12px; min-height: 38px; border:0; font:550 15px/1.35 var(--sans); }
+#chapter-list summary:focus-visible { outline: 3px solid #a95d21; outline-offset:-2px; }
+.topic-answer { margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid #aa966f; }
+.topic-answer dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:12px; margin:10px 0; }
+.topic-answer dt { font-weight:700; }
+.topic-answer dd { margin:4px 0 0; }
+.topic-answer summary { cursor:pointer; }
+.route-opening { flex-wrap:wrap; }
+.route-opening p { flex:1 1 24rem; }
+@media(max-width:600px) { .route-opening p { flex:auto; } }

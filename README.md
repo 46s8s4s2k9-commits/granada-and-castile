@@ -14,7 +14,9 @@ Both opening choices go from Jaén to Frontier customs and then to Granada. Clot
 
 The map advances between chapters. Blue marks Castile and red marks Nasrid Granada. At Baza, select a marked road to follow the pack trains. Expand **City lights & map credits** for the same information in text.
 
-Open **Chapters** to replay completed chapters. After the fifth chapter, select **Mecina Bombarón** in the chapter menu to play the water turn. The household record collects your choices, historical comparisons, and sources. Progress is stored in the current browser.
+Select **Choose a fact** at the start, or **Chapters** during play. All six chapters are open. Pick one of 25 historical questions to read its answer and play the scene. When you jump ahead, transition slides show how control of the cities changed. Select **Enter selected chapter** to go straight to the scene. **Resume your saved journey** returns to your main route.
+
+If Yusuf stays in Granada, his answer to the conversion order determines the household’s ending. Families who leave for North Africa receive news by letter. The household record collects your choices and sources.
 
 ## Run locally
 

@@ -1,3 +1,4 @@
+import { cousinPlays } from './granada-endings.js?v=1719308bc0';
 import { bagButton } from './backpack.js?v=98809fd704';
 import { jaenSale, buyFood, packFood, customsDuty, granadaSale, shareFood, resourceText } from './resources.js?v=210ca01983';
 
@@ -14,7 +15,7 @@ export const familyMemories = [
 
 // Quick Route saves record decisions and travel stops. Rebuild the ledger from
 // those events so a reload, chapter replay, or new game needs no second save.
-export function householdStatus(step, choices, chapter, year, recordedWater, handoff) {
+export function householdStatus(step, choices, chapter, year, recordedWater, handoff, ending) {
   const waterEnding = step.kind === 'finish' && recordedWater !== undefined;
   if (waterEnding) {
     chapter = 'water';
@@ -22,7 +23,7 @@ export function householdStatus(step, choices, chapter, year, recordedWater, han
   }
   const water = waterEnding ? recordedWater : choices[5];
   const emigrated = choices[3] === 1;
-  if (chapter === 'water' && emigrated) {
+  if (chapter === 'water' && cousinPlays(choices, ending)) {
     // This visit follows a different fictional grower with a separate pack.
     return {
       traveler: 'Yusuf’s cousin', age: year - 1463, money: 1, provisions: 1,
@@ -77,6 +78,10 @@ export function householdStatus(step, choices, chapter, year, recordedWater, han
       mood = water === undefined ? 'Focused' : 'Satisfied';
       break;
   }
+  if (step.kind === 'finish' && ending?.cousinTakesWaterTurn) {
+    return { traveler: 'Yusuf’s daughter', mood: ending.mood, money: money,
+      provisions, home: 'Granada', inventory };
+  }
   return { traveler: 'Yusuf', age: year - 1445, money, provisions, mood, home, inventory };
 }
 
@@ -124,15 +129,15 @@ export function createHouseholdPanel(backpack, agreementReader) {
     agreementReader.attach(bag);
     return panel.querySelectorAll('dd');
   });
-  return function update(step, choices, chapter, year, recordedWater, handoff) {
-    const status = householdStatus(step, choices, chapter, year, recordedWater, handoff);
+  return function update(step, choices, chapter, year, recordedWater, handoff, ending) {
+    const status = householdStatus(step, choices, chapter, year, recordedWater, handoff, ending);
     backpack.update(status);
     const currentChapter = step.kind === 'finish' && recordedWater !== undefined ? 'water' : chapter;
     agreementReader.update(['settle', 'decree', 'water'].includes(currentChapter),
       step.kind === 'finish' && recordedWater !== undefined ? 1527 : year);
     const trading = step.scene === 0 && (step.kind !== 'evidence' || (handoff === 'delivery' && choices[0] === 1));
     const values = [
-      `${status.traveler} · Age ${status.age}`,
+      status.age === undefined ? status.traveler : `${status.traveler} · Age ${status.age}`,
       resourceText('money', status.money),
       chapterPaper(currentChapter, choices, step.kind === 'finish' ? recordedWater : choices[5]),
       resourceText('provisions', status.provisions),
